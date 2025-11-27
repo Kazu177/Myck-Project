@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Classroom</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-logo">CC</span>
+          <div>
+            <h1>Campus Classroom</h1>
+            <p>Modern learning hub for students & educators</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="new-class-toggle" class="btn primary">New class</button>
+          <button id="quick-post-toggle" class="btn">Quick post</button>
+        </div>
+      </header>
+
+      <section class="panels">
+        <aside class="side-panel">
+          <div class="panel-card">
+            <h2>Upcoming schedule</h2>
+            <ul id="schedule-list"></ul>
+            <form id="schedule-form" class="stacked">
+              <label>
+                Title
+                <input name="title" placeholder="Quiz review" required />
+              </label>
+              <label>
+                Date
+                <input name="date" type="date" required />
+              </label>
+              <button class="btn primary" type="submit">Add schedule</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2>People</h2>
+            <div id="people-list" class="pill-list"></div>
+            <form id="people-form" class="inline">
+              <input
+                name="name"
+                placeholder="Invite members"
+                required
+                aria-label="Person name"
+              />
+              <button class="btn primary" type="submit">Invite</button>
+            </form>
+          </div>
+        </aside>
+
+        <main>
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Your classes</h2>
+                <p>Click a class to open its stream</p>
+              </div>
+              <div class="filters">
+                <select id="class-filter">
+                  <option value="all">All terms</option>
+                  <option value="current">Current</option>
+                  <option value="archived">Archived</option>
+                </select>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Search classes"
+                />
+              </div>
+            </div>
+            <div id="class-grid" class="card-grid"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2 id="class-title">Select a class</h2>
+                <p id="class-subtitle">Stream, assignments & grades</p>
+              </div>
+              <div class="badge" id="class-status"></div>
+            </div>
+
+            <div class="split">
+              <div>
+                <h3>Announcements</h3>
+                <ul id="announcement-list" class="timeline"></ul>
+                <form id="announcement-form" class="stacked">
+                  <label>
+                    Message
+                    <textarea
+                      name="message"
+                      rows="3"
+                      placeholder="Share resources, reminders, updates"
+                      required
+                    ></textarea>
+                  </label>
+                  <button class="btn primary" type="submit">
+                    Post announcement
+                  </button>
+                </form>
+              </div>
+              <div>
+                <h3>Assignments</h3>
+                <ul id="assignment-list" class="timeline"></ul>
+                <form id="assignment-form" class="stacked">
+                  <label>
+                    Title
+                    <input
+                      name="title"
+                      placeholder="Unit 4 Project"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Due date
+                    <input name="due" type="date" required />
+                  </label>
+                  <label>
+                    Points
+                    <input
+                      name="points"
+                      type="number"
+                      min="0"
+                      placeholder="100"
+                      required
+                    />
+                  </label>
+                  <button class="btn primary" type="submit">
+                    Publish assignment
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <dialog id="new-class-dialog">
+        <form id="class-form" class="stacked">
+          <h2>Create class</h2>
+          <label>
+            Name
+            <input name="name" placeholder="Physics 101" required />
+          </label>
+          <label>
+            Section
+            <input name="section" placeholder="Period 2" />
+          </label>
+          <label>
+            Term
+            <input name="term" placeholder="Spring 2026" />
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="current">Current</option>
+              <option value="archived">Archived</option>
+            </select>
+          </label>
+          <div class="dialog-actions">
+            <button type="button" class="btn ghost" data-close>Cancel</button>
+            <button class="btn primary" type="submit">Create</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="quick-post-dialog">
+        <form id="quick-post-form" class="stacked">
+          <h2>Quick post</h2>
+          <label>
+            Class
+            <select name="classId" id="quick-post-class" required></select>
+          </label>
+          <label>
+            Message
+            <textarea
+              name="message"
+              rows="3"
+              placeholder="Reminder: submit your labs by Friday."
+              required
+            ></textarea>
+          </label>
+          <div class="dialog-actions">
+            <button type="button" class="btn ghost" data-close>Cancel</button>
+            <button class="btn primary" type="submit">Share</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+
+    <script src="assets/app.js" type="module"></script>
+  </body>
+</html>
+
+
